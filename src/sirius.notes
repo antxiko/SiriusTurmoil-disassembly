@@ -47,7 +47,7 @@ C 0x8010 la mesa del sonido. No se lee
 C 0x8016 Dos tonos que se turnan, y al principio
 C 0x8018 cuenta cuadros
 C 0x801B cuenta cuadros
-C 0x801C ¿justo en una casilla?
+C 0x801C de 0 a 7
 C 0x8023 lo que falta para otro paso del final
 C 0x8026 lo que falta para otro paso del final
 C 0x802B FFh, se acabo la partida
@@ -333,7 +333,7 @@ L 0x8503 cambio_de_nivel Las rayas de colores, mientras dura
 C 0x8503 lo que falta del cambio de nivel
 C 0x850C el fondo del tono de los ruidos
 C 0x850F cuenta cuadros
-C 0x8512 ¿justo en una casilla?
+C 0x8512 de 0 a 7
 C 0x851C otra vez la pantalla del juego
 L 0x8523 rayas_de_colores
 C 0x8523 los colores de los caracteres, tercio 1
@@ -500,11 +500,11 @@ C 0x87EB que bicho toca, o donde sale
 L 0x87EE ha_cogido_un_premio Sale el 7, al que no se le puede dar, por la calle de la nave. Tambien si lleva rato quieta
 C 0x87F0 en que calle esta la nave, de 1 a 7
 L 0x87F6 elige_la_clase
-C 0x87F6 ¿justo en una casilla?
+C 0x87F6 de 0 a 7
 C 0x87FC el 7 no sale al azar: en su lugar, un hueco que no se ve
 L 0x87FE y_la_calle
 L 0x8801 de_1_a_7
-C 0x8801 ¿justo en una casilla?
+C 0x8801 de 0 a 7
 L 0x8806 si_esta_libre
 C 0x880A por cada calle: que hay en ella; F6h, nada
 C 0x880E la siguiente
@@ -567,7 +567,7 @@ C 0x8911 ¿queda premio?
 C 0x8913 la columna de la nave; 15, en el centro
 C 0x8916 ¿en el centro?
 C 0x8919 el azar
-C 0x891C ¿justo en una casilla?
+C 0x891C de 0 a 7
 C 0x8920 HL, la casilla de esa calle
 C 0x8923 ¿calle vacia?
 C 0x8927 en que calle hay un premio por abrir
@@ -611,7 +611,7 @@ C 0x89B5 cuenta cuadros
 L 0x89BC esta_vez_no
 L 0x89C1 el_mas_lento
 C 0x89C1 cuenta cuadros
-C 0x89C4 ¿justo en una casilla?
+C 0x89C4 de 0 a 7
 L 0x89CA avanza
 C 0x89CE su columna
 C 0x89D4 el final de la calle
@@ -884,7 +884,7 @@ L 0x8DEE por_ahi
 C 0x8DEE que bicho toca, o donde sale
 L 0x8DF2 cambia_de_postura Cada ocho cuadros, una de las dos
 C 0x8DF2 cuenta cuadros
-C 0x8DF5 ¿justo en una casilla?
+C 0x8DF5 de 0 a 7
 C 0x8DFB los sprites: los siete disparos, y tres por cada bicho
 C 0x8DFF por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
 C 0x8E03 por cada calle: que hay en ella; F6h, nada
@@ -926,7 +926,7 @@ C 0x8ED7 doce bytes: tres sprites
 C 0x8EDA la siguiente
 L 0x8EE2 explota_la_nave Cinco tamanos, hacia fuera y hacia dentro
 C 0x8EE2 cuenta cuadros
-C 0x8EE5 ¿justo en una casilla?
+C 0x8EE5 de 0 a 7
 C 0x8EEC por que dibujo va la explosion
 C 0x8F07 explosion
 L 0x8F0A hacia_que_lado

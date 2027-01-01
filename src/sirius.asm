@@ -35,7 +35,7 @@ interrupcion:		; Todo el juego va aqui, una vez por cuadro
 	jr z,partida_acabada		;8016   ; Dos tonos que se turnan, y al principio
 	ld hl,0c2c4h		;8018   ; cuenta cuadros
 	ld a,(hl)			;801b   ; cuenta cuadros
-	and 007h		;801c   ; ¿justo en una casilla?
+	and 007h		;801c   ; de 0 a 7
 	cp 007h		;801e
 	jp nz,fin_del_cuadro		;8020
 	ld hl,0c2cfh		;8023   ; lo que falta para otro paso del final
@@ -646,7 +646,7 @@ cambio_de_nivel:		; Las rayas de colores, mientras dura
 	ret z			;850b
 	ld (0c287h),a		;850c   ; el fondo del tono de los ruidos
 	ld a,(0c2c4h)		;850f   ; cuenta cuadros
-	and 007h		;8512   ; ¿justo en una casilla?
+	and 007h		;8512   ; de 0 a 7
 	cp 004h		;8514
 	ret nz			;8516
 	dec (ix+000h)		;8517
@@ -1049,7 +1049,7 @@ ha_cogido_un_premio:		; Sale el 7, al que no se le puede dar, por la calle de la
 	inc hl			;87f3
 	jr de_1_a_7		;87f4
 elige_la_clase:
-	and 007h		;87f6   ; ¿justo en una casilla?
+	and 007h		;87f6   ; de 0 a 7
 	cp 007h		;87f8
 	jr nz,y_la_calle		;87fa
 	ld a,00bh		;87fc   ; el 7 no sale al azar: en su lugar, un hueco que no se ve
@@ -1058,7 +1058,7 @@ y_la_calle:
 	inc hl			;87ff
 	ld a,(hl)			;8800
 de_1_a_7:
-	and 007h		;8801   ; ¿justo en una casilla?
+	and 007h		;8801   ; de 0 a 7
 	jr nz,si_esta_libre		;8803
 	inc a			;8805
 si_esta_libre:
@@ -1204,7 +1204,7 @@ sale_un_premio:
 	cp 00fh		;8916   ; ¿en el centro?
 	ret nz			;8918
 	ld a,(0c2a6h)		;8919   ; el azar
-	and 007h		;891c   ; ¿justo en una casilla?
+	and 007h		;891c   ; de 0 a 7
 	ret z			;891e
 	ld b,a			;891f
 	call que_hay_en_la_calle_B		;8920   ; HL, la casilla de esa calle
@@ -1295,7 +1295,7 @@ esta_vez_no:
 	jr sprite_siguiente		;89bf
 el_mas_lento:
 	ld a,(0c2c4h)		;89c1   ; cuenta cuadros
-	and 007h		;89c4   ; ¿justo en una casilla?
+	and 007h		;89c4   ; de 0 a 7
 	cp 004h		;89c6
 	jr esta_vez_no		;89c8
 avanza:
@@ -1863,7 +1863,7 @@ por_ahi:
 	ret			;8df1
 cambia_de_postura:		; Cada ocho cuadros, una de las dos
 	ld a,(0c2c4h)		;8df2   ; cuenta cuadros
-	and 007h		;8df5   ; ¿justo en una casilla?
+	and 007h		;8df5   ; de 0 a 7
 	cp 007h		;8df7
 	ret nz			;8df9
 	ld b,a			;8dfa
@@ -1988,7 +1988,7 @@ al_siguiente_2:
 	ret			;8ee1
 explota_la_nave:		; Cinco tamanos, hacia fuera y hacia dentro
 	ld a,(0c2c4h)		;8ee2   ; cuenta cuadros
-	and 007h		;8ee5   ; ¿justo en una casilla?
+	and 007h		;8ee5   ; de 0 a 7
 	cp 004h		;8ee7
 	jp nz,ruido_de_la_explosion		;8ee9
 	ld a,(0c2b4h)		;8eec   ; por que dibujo va la explosion
