@@ -1,0 +1,1065 @@
+# Notas de Sirius' Turmoil. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8004 cabecera "AB" y la direccion de INIT, 0xA125
+D 0x85DE 0x85E7 direcciones_de_la_palanca Cada una, con un bit por lado
+D 0x904B 0x9058 ruido_de_la_flecha Cuando se vuelve tanque
+D 0x9058 0x905C ruido_del_rebote
+D 0x905C 0x905F ruido_de_cambiar_de_calle
+D 0x905F 0x9067 ruido_del_que_sale
+D 0x9067 0x9073 musica_de_nivel_nuevo
+D 0x9073 0x9082 ruido_de_la_flecha_que_viene
+D 0x9082 0x908C velocidades_hasta_el_nivel_5 De cada clase
+D 0x908C 0x90A0 velocidades_desde_el_6 De cada clase, y un trozo sin usar
+D 0x90A0 0x90AA cuantos_a_la_vez Por nivel
+D 0x90AA 0x90B4 cuantos_hay_que_matar Por nivel: de 25 a 225
+D 0x90B4 0x90D0 una_raya La pared de una calle, con su hueco en medio
+D 0x90D0 0x90D7 letrero_de_la_demostracion Siete caracteres
+D 0x90D7 0x90F7 fondo_del_cambio_de_nivel_1 Las rayas de colores
+D 0x90F7 0x9117 fondo_del_cambio_de_nivel_2
+D 0x9117 0x9137 tabla_de_trozos Ocho grupos de cuatro. No los lee nadie
+D 0x9137 0x9197 dibujos_y_colores_de_cada_bicho Por cada uno, tres parejas de sprite y color
+D 0x9197 0x91A7 colores_sueltos No los lee nadie
+D 0x91A7 0x934F colores_de_los_caracteres
+D 0x934F 0x9357 ocho_ceros
+D 0x9357 0x9597 dibujos_de_los_caracteres Las cifras, las paredes, la nave y la explosion
+D 0x9597 0x959F ocho_ceros_mas
+D 0x959F 0x95A7 nave Cuatro caracteres, a la derecha y a la izquierda
+D 0x95A7 0x95CF explosion Cinco tamanos, hacia cada lado
+D 0x95CF 0x964F sprites_al_empezar Siete disparos y las calles vacias
+D 0x964F 0x9CA7 dibujos_de_los_sprites La copia empieza ocho bytes antes, en 9647
+D 0x9CA7 0x9CC7 dibujo_suelto
+D 0x9CC7 0x9CE5 colores_del_titulo Las cuatro franjas
+D 0x9CE5 0x9D09 caracteres_del_logotipo El elefante de Sirius, seis por seis
+D 0x9D09 0x9D73 letreros_del_titulo "ASCII CORPORATION PRESENTS", "SIRIUS' TURMOIL", "ALL RIGHTS RESERVED", "1982, 1983 SIRIUS" y "MSX VERSION BY URIAH BARNETT"
+D 0x9D73 0xA0BB dibujos_del_titulo El logotipo y las letras
+D 0xA1F6 0xA22C otra_pantalla_sin_usar Una version vieja de la pantalla del titulo. No la llama nadie
+D 0xA22C 0xAF0C relleno_1 Ceros
+D 0xAF0C 0xB400 resto_del_Apple_1 Casi todo ceros
+D 0xB400 0xB660 resto_del_Apple_II_buffers Lo que habia en la memoria del Apple II: el fichero "HELLO", tres veces
+D 0xB660 0xBCF1 resto_del_Apple_II_nombre "MSX TURMOIL", el fichero con el que se hizo este cartucho
+D 0xBCF1 0xC000 resto_del_Apple_II_DOS Un trozo del sistema DOS 3.3, en codigo del 6502
+B 0x8004 ===== UNA VUELTA DEL JUEGO, EN LA INTERRUPCION =====
+L 0x8004 interrupcion Todo el juego va aqui, una vez por cuadro
+C 0x8004 el azar y el reloj
+C 0x8007 los sprites
+C 0x800A FFh, se acabo la partida
+C 0x800D ¿se acabo la partida?
+C 0x8010 la mesa del sonido. No se lee
+C 0x8016 Dos tonos que se turnan, y al principio
+C 0x8018 cuenta cuadros
+C 0x801B cuenta cuadros
+C 0x801C ¿justo en una casilla?
+C 0x8023 lo que falta para otro paso del final
+C 0x8026 lo que falta para otro paso del final
+C 0x802B FFh, se acabo la partida
+C 0x802E lo que falta para otro paso del final
+C 0x8032 voz A: tono, parte fina
+C 0x8035 voz A: tono, parte gruesa, y volumen
+L 0x803B tono_que_baja
+C 0x803C A, en DE
+C 0x803F voz A: tono, parte fina
+C 0x8045 voz A: tono, parte gruesa, y volumen
+L 0x804B partida_acabada Dos tonos que se turnan, y al principio
+C 0x804B lo que falta para otro paso del final
+L 0x8059 uno_de_los_dos
+C 0x8059 A, en DE
+C 0x805C voz A: tono, parte fina
+C 0x8062 voz A: tono, parte gruesa, y volumen
+C 0x8065 cuenta cuadros
+C 0x8073 el nivel elegido
+C 0x8077 el nivel, de 1 a 9
+L 0x807D mira_los_mandos
+C 0x807D lo que falta del cambio de nivel
+C 0x8080 ¿cambiando de nivel?
+C 0x8084 Los dos a la vez, y el teclado
+C 0x8087 el boton 1 o la tecla
+C 0x808B distinto de cero, la demostracion
+C 0x808E ¿es la demostracion?
+C 0x8091 el boton del mando 1
+C 0x8097 y el del 2
+L 0x809D mira_INTRO
+C 0x809D el boton 1 o la tecla
+C 0x80A0 ¿INTRO?
+L 0x80A4 empieza_la_partida
+C 0x80A5 distinto de cero, la demostracion
+C 0x80A8 los niveles que lleva
+C 0x80AB cuatro naves
+C 0x80AD las naves que quedan
+C 0x80B0 1, pasa de nivel en cuanto pueda
+C 0x80B6 el nivel, de 1 a 9
+C 0x80B9 el nivel elegido
+C 0x80BC ¿habia elegido nivel?
+C 0x80BF el nivel, de 1 a 9
+C 0x80C0 el nivel elegido
+L 0x80C3 pon_el_nivel
+C 0x80C3 Cuantos a la vez y cuantos hay que matar
+L 0x80C9 mira_la_pausa
+C 0x80C9 distinto de cero, la demostracion
+C 0x80CC ¿es la demostracion?
+C 0x80CF 80h, en pausa
+C 0x80D2 ¿en pausa?
+C 0x80D5 80h, ya ha pulsado la pausa
+C 0x80D8 80h, ya ha pulsado la pausa
+C 0x80DC el boton 1 o la tecla
+C 0x80DF ¿ESC?
+L 0x80E8 sigue_en_pausa
+C 0x80E8 la palanca y el boton 2
+C 0x80EF el boton 1 o la tecla
+C 0x80F2 ¿ESC?
+L 0x80F6 acaba_la_pausa
+C 0x80F7 80h, en pausa
+C 0x80FA 80h, lleva mucho sin tocar nada: pantalla apagada
+L 0x8102 mira_ESC
+C 0x8102 80h, ya ha pulsado la pausa
+C 0x8105 ya estaba apretada
+C 0x8109 el boton 1 o la tecla
+C 0x810C ¿ESC?
+L 0x8114 empieza_la_pausa
+C 0x8114 el boton 1 o la tecla
+C 0x8117 ¿ESC?
+C 0x811C 80h, en pausa
+C 0x811F 80h, en pausa
+C 0x8121 silencio
+L 0x8127 juega
+C 0x8127 elegir nivel
+C 0x812A los bichos
+C 0x812D su segunda postura
+C 0x8130 FFh, la nave ha explotado
+C 0x8133 ¿ha explotado?
+C 0x8135 la explosion
+C 0x813B sale otro bicho
+C 0x813E los bichos que faltan para pasar de nivel
+C 0x8141 ¿faltan bichos?
+C 0x8142 y un premio
+C 0x8145 la nave
+C 0x8148 distinto de cero, la demostracion
+C 0x814B ¿es la demostracion?
+C 0x814D nivel acabado?
+C 0x8153 cuenta cuadros
+C 0x815A Cada nivel, un color
+L 0x815D disparos_y_choques
+C 0x815D Si nadie lo ha cogido, se convierte en la bala que rebota
+C 0x8163 Cada uno, con el bicho de su calle
+C 0x8166 lo que queda del premio por sumar
+C 0x8169 lo que queda del premio por sumar
+C 0x816B Ochenta veces diez, con ruido
+C 0x816E distinto de cero, la demostracion
+C 0x8171 ¿es la demostracion?
+L 0x8174 musica_y_ruidos
+C 0x8174 el ruido que suena
+C 0x817C la musica que suena en la voz B
+C 0x8181 Un byte por cuadro, hasta FEh
+L 0x8184 fin_del_cuadro
+C 0x8184 Lo apuntado en C080
+C 0x8187 Las rayas de colores, mientras dura
+C 0x818A 80h, lleva mucho sin tocar nada: pantalla apagada
+C 0x818D 80h, lleva mucho sin tocar nada: pantalla apagada
+C 0x8191 pantalla apagada
+L 0x8199 pantalla_encendida
+L 0x819F pinta_el_marcador_y_vuelve
+L 0x81A3 partida_nueva
+C 0x81A9 el mapa, 72 por 78
+C 0x81B4 1024 bytes
+C 0x81B8 en que calle esta la nave, de 1 a 7
+C 0x81BB el nivel, de 1 a 9
+C 0x81BE el nivel, de 1 a 9
+C 0x81BF Cuantos a la vez y cuantos hay que matar
+C 0x81C2 todo fuera
+C 0x81C5 silencio
+C 0x81CA la columna de la nave; 15, en el centro
+C 0x81CD distinto de cero, la demostracion
+C 0x81D0 fila 2, columna 15
+C 0x81D3 donde se pinta la nave
+C 0x81D6 donde esta el centro de la calle
+C 0x81DB lo que falta para poder cambiar de calle
+C 0x81DE el fondo del tono de los ruidos
+C 0x81E4 el azar
+C 0x81E7 los puntos, en decimal empaquetado
+L 0x81F7 monta_la_pantalla
+C 0x81F7 SCREEN 2, con la pantalla apagada
+C 0x81FB nada
+C 0x8210 En otra pantalla que no se ve: rayas
+C 0x8219 Solo si hay un premio
+C 0x821D un JP en el gancho
+C 0x821F el gancho de la interrupcion
+C 0x822C aqui hubo algo
+L 0x8239 espera_mucho_rato Sin hacer nada mas: todo lo hace la interrupcion
+C 0x8239 distinto de cero, la demostracion
+C 0x823C ¿es la demostracion?
+C 0x823D Sin hacer nada mas: todo lo hace la interrupcion
+C 0x823F cuenta cuadros
+C 0x8242 2.560 cuadros de demostracion, y otra vez el titulo
+C 0x8244 Sin hacer nada mas: todo lo hace la interrupcion
+C 0x824F nada
+C 0x8252 cuenta cuadros
+L 0x8257 calla_las_tres_voces
+C 0x8257 volumen de la voz A
+L 0x8259 otra_voz
+L 0x8264 al_chip_de_sonido Lo apuntado en C080
+C 0x8264 la mesa del sonido. No se lee
+C 0x8268 el ruido que suena
+C 0x826F solo tonos
+C 0x8277 voz A: tono, parte fina
+C 0x827D voz A: tono, parte gruesa, y volumen
+C 0x8283 tono de la voz A, parte gruesa
+L 0x828A con_ruido
+C 0x828A que voces suenan, y cual lleva ruido
+C 0x828C la voz A, ruido
+C 0x8291 periodo del ruido
+C 0x8293 el periodo del ruido
+L 0x8299 volumenes_y_tonos
+C 0x8299 voz A: tono, parte gruesa, y volumen
+C 0x829C entre 16
+C 0x82A5 volumen de la voz A
+C 0x82AA tono de la voz B, parte fina
+C 0x82AC voz B: tono, parte fina
+C 0x82B2 voz B: tono, parte gruesa, y volumen
+C 0x82B8 tono de la voz B, parte gruesa
+C 0x82BD voz B: tono, parte gruesa, y volumen
+C 0x82C0 entre 16
+C 0x82C9 volumen de la voz B
+C 0x82CE tono de la voz C, parte fina
+C 0x82D0 voz C: tono, parte fina
+C 0x82D6 voz C: tono, parte gruesa, y volumen
+C 0x82DC el muro numero 5
+C 0x82E1 voz C: tono, parte gruesa, y volumen
+C 0x82E4 entre 16
+C 0x82ED volumen de la voz C
+L 0x82F3 carga_los_caracteres
+L 0x8302 a_un_tercio
+C 0x8302 dibujos de los caracteres
+L 0x830B carga_los_colores
+C 0x830D los colores de los caracteres, tercio 1
+L 0x8310 otro_tercio
+C 0x8312 el muro numero 240
+C 0x8321 colores de los caracteres
+L 0x8333 color_de_las_paredes Cada nivel, un color
+C 0x8333 el nivel, de 1 a 9
+C 0x8336 ¿del cuarto en adelante?
+C 0x833A los niveles que lleva
+C 0x833D entre 2
+C 0x833F el muro numero 16
+L 0x8343 color_al_azar
+C 0x8343 el azar
+C 0x834C el muro numero 240
+L 0x834E pintalas
+C 0x8351 los colores de los caracteres, tercio 1
+L 0x8354 otro_tercio_2
+C 0x8361 el tercio siguiente
+L 0x8366 pinta_las_calles
+C 0x8366 fila 0, columna 0
+C 0x836C hueco
+C 0x8371 fila 1, columna 2
+C 0x8377 pared
+L 0x8381 otra_pared
+C 0x8386 una raya
+C 0x8395 el muro numero 18
+L 0x839F puntos_a_cero
+C 0x83A1 los puntos, en decimal empaquetado
+L 0x83A4 otro_byte
+C 0x83A4 los puntos, en decimal empaquetado
+L 0x83A9 pinta_el_marcador
+C 0x83A9 distinto de cero, la demostracion
+C 0x83AC ¿es la demostracion?
+C 0x83AF cuenta cuadros
+C 0x83B2 cuenta cuadros
+C 0x83BA letrero de la demostracion
+C 0x83CC el azar
+C 0x83D5 los colores de los caracteres, tercio 1
+L 0x83E0 mira_el_record
+C 0x83E2 los puntos, en decimal empaquetado
+C 0x83E5 el record, en decimal empaquetado
+L 0x83E9 compara
+C 0x83EA los puntos, en decimal empaquetado
+C 0x83EF En la demostracion, unas veces uno y otras otro
+C 0x83F1 los puntos, en decimal empaquetado
+C 0x83F4 el record, en decimal empaquetado
+C 0x83FA 3 bytes
+L 0x83FC record_o_puntos En la demostracion, unas veces uno y otras otro
+C 0x83FC cuenta cuadros
+C 0x8401 el muro numero 96
+C 0x8403 el record, en decimal empaquetado
+L 0x8408 los_puntos
+C 0x8408 el muro numero 240
+C 0x840A los puntos, en decimal empaquetado
+L 0x840D pintalos
+C 0x840E los colores de los caracteres, tercio 1
+C 0x841B para montar letreros
+L 0x841E dos_cifras
+C 0x841E saca una cifra
+C 0x8431 para montar letreros
+L 0x843A nivel_y_naves
+C 0x843A el nivel, de 1 a 9
+C 0x8446 para montar letreros
+C 0x8449 distinto de cero, la demostracion
+C 0x844C ¿es la demostracion?
+C 0x844F para montar letreros
+C 0x8455 las naves que quedan
+L 0x845B sin_naves
+L 0x8463 pinta_las_naves
+C 0x8463 para montar letreros
+L 0x846F manda_los_sprites
+C 0x8472 los sprites: los siete disparos, y tres por cada bicho
+L 0x847B carga_los_dibujos_de_los_sprites
+L 0x8487 vacia_las_calles
+C 0x8489 por cada calle: que hay en ella; F6h, nada
+L 0x848C otra_calle
+C 0x848C por cada calle: que hay en ella; F6h, nada
+C 0x8491 sprites al empezar
+C 0x8494 los sprites: los siete disparos, y tres por cada bicho
+C 0x849A 128 bytes
+C 0x849D el tono del disparo
+C 0x84A0 en que calle hay un premio por abrir
+C 0x84A3 lo que falta para que el premio se eche a rodar
+C 0x84A6 los bichos que hay a la vez
+L 0x84A9 calla
+C 0x84A9 nada
+C 0x84AC el ruido que suena
+C 0x84AF la musica que suena en la voz B
+C 0x84B2 la mesa del sonido. No se lee
+C 0x84B6 voz A: tono, parte gruesa, y volumen
+C 0x84BA voz B: tono, parte gruesa, y volumen
+C 0x84BE voz C: tono, parte gruesa, y volumen
+C 0x84C2 el periodo del ruido
+L 0x84C9 prepara_el_cambio_de_nivel En otra pantalla que no se ve: rayas
+L 0x84CE otro_renglon
+C 0x84CE fondo del cambio de nivel 1
+C 0x84D1 uno si y otro no
+C 0x84D5 fondo del cambio de nivel 2
+L 0x84D8 pinta_el_renglon
+C 0x84DB 32 bytes
+L 0x84F0 hueco_para_el_numero
+C 0x84FB un renglon de la pantalla
+L 0x8503 cambio_de_nivel Las rayas de colores, mientras dura
+C 0x8503 lo que falta del cambio de nivel
+C 0x850C el fondo del tono de los ruidos
+C 0x850F cuenta cuadros
+C 0x8512 ¿justo en una casilla?
+C 0x851C otra vez la pantalla del juego
+L 0x8523 rayas_de_colores
+C 0x8523 los colores de los caracteres, tercio 1
+C 0x8529 los colores de los caracteres, tercio 2
+C 0x852F los colores de los caracteres, tercio 3
+C 0x8535 la otra pantalla
+C 0x8541 musica de nivel nuevo
+C 0x8544 la musica que suena en la voz B
+L 0x8548 cambia_los_colores
+L 0x854A otro_color
+C 0x854B para guardar HL
+C 0x854E que bicho toca, o donde sale
+C 0x8551 que bicho toca, o donde sale
+C 0x8552 que bicho toca, o donde sale
+L 0x8558 que_se_vea
+L 0x8560 ocho_lineas_de_ese_color
+C 0x8560 para guardar HL
+L 0x8573 lee_los_mandos Los dos a la vez, y el teclado
+C 0x8573 el boton 1 o la tecla
+C 0x8580 el boton de la palanca 1
+C 0x8594 INTRO
+C 0x859A SELECT
+C 0x85A0 ESC
+L 0x85A4 ninguna_tecla
+L 0x85A6 apunta_la_palanca
+C 0x85B9 direcciones de la palanca
+C 0x85C3 entre 2
+C 0x85C7 distinto de cero, la demostracion
+C 0x85CB en la demostracion, al azar
+L 0x85D7 apuntalo
+B 0x85E7 ===== LA NAVE =====
+L 0x85E7 mueve_la_nave
+C 0x85E7 la columna de la nave; 15, en el centro
+C 0x85EA solo cambia de calle desde el centro
+C 0x85EE lo que falta para poder cambiar de calle
+C 0x85F1 lo que falta para poder cambiar de calle
+C 0x85F3 distinto de cero, la demostracion
+C 0x85F6 ¿es la demostracion?
+C 0x85F7 lo que falta para poder cambiar de calle
+L 0x85FD mira_arriba_y_abajo
+C 0x85FE ha cogido un premio, y de que lado
+C 0x8601 en que calle esta la nave, de 1 a 7
+C 0x8604 la palanca y el boton 2
+L 0x860F mira_los_lados
+C 0x860F la palanca y el boton 2
+L 0x861E se_vuelve
+C 0x861F 0, mira a la derecha; FFh, a la izquierda
+C 0x8622 Solo si hay un premio
+L 0x8624 dispara
+C 0x8624 distinto de cero, la demostracion
+C 0x8627 ¿es la demostracion?
+C 0x8628 Uno por calle
+C 0x862A la palanca y el boton 2
+L 0x8630 sale_un_disparo Uno por calle
+C 0x8630 la columna de la nave; 15, en el centro
+C 0x8633 ¿en el centro?
+C 0x8636 en que calle esta la nave, de 1 a 7
+C 0x863A HL, la casilla de esa calle
+C 0x863D con un premio sin abrir, no
+C 0x8644 el record, en decimal empaquetado
+C 0x8648 el record, en decimal empaquetado
+C 0x8649 ya hay uno en esta calle
+C 0x864E su dibujo
+C 0x8654 el tono del disparo
+C 0x8657 0, mira a la derecha; FFh, a la izquierda
+C 0x865A ¿mira a la derecha?
+C 0x865B hacia un lado
+C 0x865E o hacia el otro
+L 0x8661 sube_de_calle
+C 0x8665 una calle mas arriba
+C 0x8666 tres renglones
+L 0x866B baja_de_calle
+C 0x8670 tres renglones
+L 0x8673 ya_ha_cambiado
+C 0x8674 FFh, lleva demasiado rato quieto
+C 0x8677 cuanto lleva sin moverse
+C 0x867A 80h, lleva mucho sin tocar nada: pantalla apagada
+C 0x867D de donde estaba
+C 0x8680 ruido de cambiar de calle
+C 0x8683 la musica que suena en la voz B
+C 0x8686 donde se pinta la nave
+C 0x868A donde se pinta la nave
+C 0x868D donde esta el centro de la calle
+L 0x8690 entra_en_la_calle Solo si hay un premio
+C 0x8690 donde se pinta la nave
+C 0x8693 la columna de la nave; 15, en el centro
+C 0x8696 ¿en el centro?
+C 0x869A en que calle esta la nave, de 1 a 7
+C 0x86A0 por cada calle: que hay en ella; F6h, nada
+C 0x86A4 la siguiente
+C 0x86B1 ha cogido un premio, y de que lado
+C 0x86B4 ¿acaba de coger un premio?
+L 0x86B7 anda_por_la_calle
+C 0x86B7 distinto de cero, la demostracion
+C 0x86BA ¿es la demostracion?
+C 0x86BD la columna de la nave; 15, en el centro
+C 0x86C1 la palanca y el boton 2
+C 0x86CC hasta donde puede ir hacia la derecha
+L 0x86DA hacia_la_izquierda
+C 0x86DA hasta donde puede ir hacia la izquierda
+L 0x86E6 pinta_la_nave
+C 0x86E6 de donde estaba
+C 0x86E9 donde se pinta la nave
+C 0x86EC nave
+C 0x86F0 0, mira a la derecha; FFh, a la izquierda
+C 0x86F3 ¿mira a la derecha?
+L 0x86FA mirando_a_ese_lado
+C 0x86FA IX, cuales
+L 0x8700 mueve_los_disparos
+C 0x8702 los sprites: los siete disparos, y tres por cada bicho
+C 0x8706 por cada calle: que hay en ella; F6h, nada
+C 0x870A los sprites: los siete disparos, y tres por cada bicho
+L 0x870D otro_disparo
+C 0x870D su linea
+C 0x871A su linea
+C 0x871D entre ocho
+C 0x8724 de puntos a caracteres
+C 0x8726 de puntos a caracteres
+C 0x8728 de puntos a caracteres
+L 0x872D segun_el_lado
+C 0x872D su linea
+C 0x8734 siete puntos
+L 0x873C hacia_la_izquierda_2
+L 0x8742 se_ha_salido
+C 0x8743 su dibujo
+L 0x8746 apunta_donde_esta
+C 0x8746 su linea
+L 0x8749 el_siguiente
+C 0x8749 cuatro bytes: un sprite
+C 0x874C la siguiente
+C 0x874E doce bytes: tres sprites
+C 0x8756 distinto de cero, la demostracion
+C 0x8759 ¿es la demostracion?
+C 0x875B el tono del disparo
+C 0x875E el tono del disparo
+C 0x8761 el tono del disparo
+C 0x8762 la mesa del sonido. No se lee
+C 0x8766 el tono del disparo
+L 0x8771 su_ruido
+C 0x8771 A, en DE
+C 0x8774 su color
+L 0x877E borra_la_nave
+C 0x8781 donde se pinta la nave
+C 0x8789 fondo del cambio de nivel 2
+C 0x8795 fondo del cambio de nivel 2
+L 0x87A2 pinta_cuatro_caracteres IX, cuales
+C 0x87A8 donde se pinta la nave
+B 0x87C6 ===== QUE SALE Y POR DONDE =====
+L 0x87C6 sale_otro_bicho
+C 0x87C6 ha cogido un premio, y de que lado
+C 0x87C9 ¿acaba de coger un premio?
+C 0x87CA que bicho toca, o donde sale
+C 0x87CD Sale el 7, al que no se le puede dar, por la calle de la nave. Tambien si lleva rato quieta
+C 0x87CF el azar
+C 0x87D3 del azar salen la clase y la calle
+C 0x87D5 en que calle sale
+C 0x87DA que bicho toca, o donde sale
+C 0x87DF que bicho toca, o donde sale
+C 0x87E2 los bichos que faltan para pasar de nivel
+C 0x87E5 ¿faltan bichos?
+C 0x87E7 FFh, lleva demasiado rato quieto
+C 0x87EA ¿lleva rato quieto?
+C 0x87EB que bicho toca, o donde sale
+L 0x87EE ha_cogido_un_premio Sale el 7, al que no se le puede dar, por la calle de la nave. Tambien si lleva rato quieta
+C 0x87F0 en que calle esta la nave, de 1 a 7
+L 0x87F6 elige_la_clase
+C 0x87F6 ¿justo en una casilla?
+C 0x87FC el 7 no sale al azar: en su lugar, un hueco que no se ve
+L 0x87FE y_la_calle
+L 0x8801 de_1_a_7
+C 0x8801 ¿justo en una casilla?
+L 0x8806 si_esta_libre
+C 0x880A por cada calle: que hay en ella; F6h, nada
+C 0x880E la siguiente
+C 0x8813 ¿calle vacia?
+C 0x8816 los bichos que hay a la vez
+C 0x8819 los bichos que puede haber a la vez
+C 0x881C los bichos que hay a la vez
+C 0x881E los bichos que hay a la vez
+C 0x881F HL, donde se apunta
+C 0x8823 que bicho toca, o donde sale
+C 0x8829 el nivel, de 1 a 9
+C 0x882C ¿del sexto en adelante?
+C 0x882E velocidades hasta el nivel 5
+C 0x8833 velocidades desde el 6
+L 0x8836 su_velocidad
+C 0x883A en que calle sale
+C 0x883E HL, los tres suyos
+C 0x8841 que bicho toca, o donde sale
+C 0x8848 dibujos y colores de cada bicho
+C 0x887F ha cogido un premio, y de que lado
+C 0x8882 ¿acaba de coger un premio?
+C 0x8885 ruido del que sale
+C 0x8888 la musica que suena en la voz B
+L 0x888C dibujo_del_que_queda
+L 0x8890 pon_sus_dibujos
+C 0x8890 que bicho toca, o donde sale
+C 0x8893 por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+C 0x8897 en que calle sale
+C 0x889F ha cogido un premio, y de que lado
+C 0x88A2 ¿acaba de coger un premio?
+C 0x88A5 el azar
+L 0x88A8 de_que_lado
+C 0x88AE por la derecha
+C 0x88B2 que bicho toca, o donde sale
+L 0x88BD los_que_miran
+L 0x88C3 por_la_izquierda
+L 0x88C9 pon_sus_tres_sprites
+C 0x88CA que bicho toca, o donde sale
+C 0x88D3 ruido de la flecha que viene
+C 0x88D6 el ruido que suena
+L 0x88DA a_donde_toca
+C 0x88DA que bicho toca, o donde sale
+C 0x88E3 cuatro bytes: un sprite
+L 0x88E6 otro_sprite
+C 0x88E6 que bicho toca, o donde sale
+C 0x88E9 su columna
+C 0x88ED su dibujo
+C 0x88F2 su color
+C 0x88F6 la siguiente
+L 0x88FB sale_un_premio
+C 0x88FB los bichos que puede haber a la vez
+C 0x88FE los bichos que hay a la vez
+C 0x8901 los bichos que puede haber a la vez
+C 0x8903 cuenta cuadros
+C 0x8906 solo al principio de cada 256 cuadros
+C 0x8909 lo que falta para que el premio se eche a rodar
+C 0x890C ¿hay premio?
+C 0x890E lo que queda del premio por sumar
+C 0x8911 ¿queda premio?
+C 0x8913 la columna de la nave; 15, en el centro
+C 0x8916 ¿en el centro?
+C 0x8919 el azar
+C 0x891C ¿justo en una casilla?
+C 0x8920 HL, la casilla de esa calle
+C 0x8923 ¿calle vacia?
+C 0x8927 en que calle hay un premio por abrir
+C 0x892A una caja, todavia cerrada
+C 0x892C los bichos que hay a la vez
+C 0x892F los bichos que hay a la vez
+C 0x8930 HL, donde se apunta
+C 0x8935 0, hacia la izquierda
+C 0x893A a un lado o al otro
+L 0x8946 pon_la_caja
+C 0x8946 HL, los tres suyos
+C 0x8949 150 cuadros
+C 0x894B lo que falta para que el premio se eche a rodar
+C 0x8950 hasta donde puede ir hacia la izquierda
+C 0x8955 hasta donde puede ir hacia la derecha
+L 0x895F se_abre_el_premio Si nadie lo ha cogido, se convierte en la bala que rebota
+C 0x895F en que calle hay un premio por abrir
+C 0x8962 ¿hay una caja?
+C 0x8964 lo que falta para que el premio se eche a rodar
+C 0x8967 lo que falta para que el premio se eche a rodar
+C 0x896A HL, la casilla de esa calle
+C 0x8971 HL, donde se apunta
+C 0x8977 en que calle hay un premio por abrir
+C 0x897A 0, hacia la izquierda
+L 0x8983 su_dibujo
+C 0x8983 HL, los tres suyos
+B 0x898C ===== LOS BICHOS =====
+L 0x898C mueve_los_bichos
+C 0x898C por cada calle: lo deprisa que va
+C 0x898F por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+C 0x8993 los sprites: los siete disparos, y tres por cada bicho
+L 0x8999 otra_calle_2
+L 0x899B otro_de_los_tres
+C 0x899B su columna
+C 0x899E ¿calle vacia?
+C 0x89A4 HL, la casilla de esa calle
+C 0x89A8 Solo se mueven uno de cada cuatro cuadros
+C 0x89AC Solo se mueven uno de cada cuatro cuadros
+L 0x89B5 los_lentos Solo se mueven uno de cada cuatro cuadros
+C 0x89B5 cuenta cuadros
+L 0x89BC esta_vez_no
+L 0x89C1 el_mas_lento
+C 0x89C1 cuenta cuadros
+C 0x89C4 ¿justo en una casilla?
+L 0x89CA avanza
+C 0x89CE su columna
+C 0x89D4 el final de la calle
+C 0x89D8 su columna
+L 0x89DD hacia_la_derecha
+C 0x89E2 su columna
+L 0x89E7 llega_al_final
+C 0x89E8 HL, la casilla de esa calle
+C 0x89EB FFh, la nave ha explotado
+C 0x89EE ¿ha explotado?
+C 0x89F2 la flecha se vuelve tanque
+C 0x89F7 y el tanque da la vuelta
+C 0x89FC la bala rebota
+L 0x8A01 desaparece
+C 0x8A03 su columna
+C 0x8A07 su color
+C 0x8A10 los bichos que hay a la vez
+C 0x8A13 los bichos que hay a la vez
+L 0x8A14 el_siguiente_2
+L 0x8A15 sprite_siguiente
+C 0x8A15 el sprite de antes
+C 0x8A18 la siguiente
+L 0x8A1E mira_si_choca_con_la_nave En la misma calle y a la misma altura
+C 0x8A1E en que calle esta la nave, de 1 a 7
+C 0x8A24 el dibujo del segundo sprite
+C 0x8A2B distinto de cero, la demostracion
+C 0x8A2E ¿es la demostracion?
+C 0x8A31 la columna del segundo
+C 0x8A34 de puntos a caracteres
+C 0x8A36 de puntos a caracteres
+C 0x8A38 de puntos a caracteres
+C 0x8A3B HL, la casilla de esa calle
+C 0x8A41 la columna de la nave; 15, en el centro
+L 0x8A4F mira_a_los_lados
+C 0x8A54 la columna de la nave; 15, en el centro
+L 0x8A5C calle_siguiente
+L 0x8A64 choca
+C 0x8A68 FFh, la nave ha explotado
+C 0x8A6B ¿ha explotado?
+C 0x8A6E HL, la casilla de esa calle
+C 0x8A71 era un premio
+C 0x8A77 FFh, la nave ha explotado
+C 0x8A7A FFh, la nave ha explotado
+C 0x8A82 y si no, explota
+C 0x8A84 el tono de la explosion
+L 0x8A87 quitalo
+C 0x8A89 el sprite de antes
+L 0x8A8C otro_sprite_2
+C 0x8A94 la siguiente
+C 0x8A99 los bichos que hay a la vez
+C 0x8A9C los bichos que hay a la vez
+C 0x8A9D la columna de la nave; 15, en el centro
+C 0x8AA0 ¿al final de la derecha?
+C 0x8AA6 hasta donde puede ir hacia la izquierda
+C 0x8AAB 800 puntos, de diez en diez
+L 0x8AAD por_el_otro_lado
+C 0x8AB3 hasta donde puede ir hacia la derecha
+L 0x8AB8 premio_cogido 800 puntos, de diez en diez
+C 0x8AB8 ha cogido un premio, y de que lado
+C 0x8ABD lo que queda del premio por sumar
+C 0x8AC1 lo que falta para que el premio se eche a rodar
+C 0x8AC4 en que calle hay un premio por abrir
+C 0x8AC7 Para pasar de nivel
+L 0x8ACA ya_esta
+L 0x8ACF mira_los_disparos Cada uno, con el bicho de su calle
+C 0x8AD1 los sprites: los siete disparos, y tres por cada bicho
+C 0x8AD5 los sprites: los siete disparos, y tres por cada bicho
+L 0x8AD9 otra_calle_3
+C 0x8AD9 HL, la casilla de esa calle
+C 0x8ADC para guardar HL
+C 0x8ADF ¿calle vacia?
+C 0x8AF8 su columna
+C 0x8AFB entre 8
+C 0x8B01 su columna
+C 0x8B04 de puntos a caracteres
+C 0x8B06 de puntos a caracteres
+C 0x8B08 de puntos a caracteres
+C 0x8B0B estan juntos?
+L 0x8B17 le_ha_dado
+C 0x8B18 el tanque solo cae por detras
+C 0x8B1C su columna
+C 0x8B23 su columna
+C 0x8B2B 0, hacia la izquierda
+C 0x8B30 HL, donde se apunta
+C 0x8B38 su columna
+L 0x8B42 tanque_de_cara
+C 0x8B42 su columna
+C 0x8B4A 0, hacia la izquierda
+C 0x8B4F HL, donde se apunta
+C 0x8B57 cambia de signo
+C 0x8B59 su columna
+L 0x8B61 el_tanque_retrocede
+C 0x8B61 su columna
+C 0x8B64 la columna del segundo
+C 0x8B6A su columna
+C 0x8B6E su color
+L 0x8B74 cae
+C 0x8B74 su columna
+C 0x8B7F Para pasar de nivel
+C 0x8B82 su columna
+C 0x8B86 su color
+C 0x8B8A por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+C 0x8B8E su columna
+C 0x8B93 por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+C 0x8B97 por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+L 0x8B99 su_explosion
+C 0x8B99 por cada calle: lo deprisa que va
+C 0x8B9D por cada calle: lo deprisa que va
+C 0x8BAB para guardar HL
+C 0x8BAE distinto de cero, la demostracion
+C 0x8BB1 ¿es la demostracion?
+C 0x8BB7 50 puntos
+C 0x8BBC 20
+C 0x8BC2 40
+C 0x8BC8 10
+C 0x8BCE 60
+C 0x8BD4 30
+C 0x8BDA 70
+L 0x8BE6 vale_cien
+L 0x8BEB suma_lo_suyo
+C 0x8BEB C, cuantos, en decimal
+L 0x8BEE deja_la_explosion
+L 0x8BF3 calle_siguiente_2
+C 0x8BF3 cuatro bytes: un sprite
+C 0x8BF6 la siguiente
+C 0x8BF8 doce bytes: tres sprites
+L 0x8C05 elige_nivel SELECT: cada vez, uno mas
+C 0x8C05 80h, ya ha pulsado elegir nivel
+C 0x8C08 80h, ya ha pulsado elegir nivel
+C 0x8C0C el boton 1 o la tecla
+C 0x8C0F ¿SELECT?
+C 0x8C12 80h, ya ha pulsado elegir nivel
+L 0x8C15 acaba_de_pulsarlo
+C 0x8C15 el boton 1 o la tecla
+C 0x8C18 ¿SELECT?
+C 0x8C1E el nivel elegido
+L 0x8C21 a_la_demostracion
+C 0x8C22 los niveles que lleva
+C 0x8C25 FFh, se acabo la partida
+C 0x8C29 distinto de cero, la demostracion
+C 0x8C2C nada
+C 0x8C2F cuenta cuadros
+C 0x8C32 todo fuera
+C 0x8C35 el nivel, de 1 a 9
+C 0x8C38 el nivel, de 1 a 9
+C 0x8C39 el nivel, de 1 a 9
+C 0x8C3C Cuantos a la vez y cuantos hay que matar
+C 0x8C3E el nivel, de 1 a 9
+L 0x8C40 carga_el_nivel Cuantos a la vez y cuantos hay que matar
+C 0x8C40 el nivel, de 1 a 9
+C 0x8C43 cuantos a la vez
+C 0x8C48 los bichos que puede haber a la vez
+C 0x8C4B cuantos hay que matar
+C 0x8C50 los bichos que faltan para pasar de nivel
+L 0x8C53 nave_al_centro
+C 0x8C53 de donde estaba
+C 0x8C58 la columna de la nave; 15, en el centro
+C 0x8C5B donde esta el centro de la calle
+C 0x8C5E donde se pinta la nave
+C 0x8C61 nave
+C 0x8C65 0, mira a la derecha; FFh, a la izquierda
+C 0x8C68 ¿mira a la derecha?
+L 0x8C6F pintala
+C 0x8C6F IX, cuales
+L 0x8C73 uno_menos Para pasar de nivel
+C 0x8C73 distinto de cero, la demostracion
+C 0x8C76 ¿es la demostracion?
+C 0x8C78 los bichos que faltan para pasar de nivel
+C 0x8C7B los bichos que faltan para pasar de nivel
+C 0x8C7E los bichos que faltan para pasar de nivel
+L 0x8C80 mira_si_acaba_el_nivel Cuando no faltan y las calles estan vacias
+C 0x8C80 1, pasa de nivel en cuanto pueda
+C 0x8C83 ¿pasa ya?
+C 0x8C86 los bichos que faltan para pasar de nivel
+C 0x8C89 ¿faltan bichos?
+C 0x8C8B la columna de la nave; 15, en el centro
+C 0x8C8E ¿en el centro?
+C 0x8C91 lo que queda del premio por sumar
+C 0x8C94 ¿queda premio?
+C 0x8C98 por cada calle: que hay en ella; F6h, nada
+L 0x8C9B otra_calle_4
+C 0x8C9B por cada calle: que hay en ella; F6h, nada
+C 0x8CA0 ¿calle vacia?
+L 0x8CA3 vacia
+C 0x8CA3 las siete
+C 0x8CA6 los niveles que lleva
+C 0x8CA9 los niveles que lleva
+C 0x8CAA las naves que quedan
+C 0x8CAD las naves que quedan
+C 0x8CB2 una nave de regalo
+L 0x8CB3 nivel_siguiente
+C 0x8CB3 el nivel, de 1 a 9
+C 0x8CB6 el nivel, de 1 a 9
+C 0x8CBB cuantas vueltas quedan al nivel 9; empieza en cero
+C 0x8CC8 y uno mas: al 6. La cuenta empieza en cero, asi que la primera vez son 256 vueltas, y no 4
+L 0x8CCA sube
+L 0x8CCB cargalo
+C 0x8CCB Cuantos a la vez y cuantos hay que matar
+C 0x8CD4 Cada nivel, un color
+L 0x8CD7 pon_el_numero
+C 0x8CD7 el nivel, de 1 a 9
+C 0x8CE5 lo que falta del cambio de nivel
+C 0x8CE9 FFh, la nave ha explotado
+C 0x8CEC 1, pasa de nivel en cuanto pueda
+C 0x8CEF FFh, lleva demasiado rato quieto
+C 0x8CF2 cuanto lleva sin moverse
+C 0x8CF5 todo fuera
+L 0x8CF9 suma_puntos C, cuantos, en decimal
+C 0x8CFA los puntos, en decimal empaquetado
+C 0x8CFD los puntos, en decimal empaquetado
+C 0x8CFF en decimal
+C 0x8D00 los puntos, en decimal empaquetado
+C 0x8D05 en decimal
+C 0x8D0B en decimal
+L 0x8D0F suma_cien
+C 0x8D10 los puntos, en decimal empaquetado
+C 0x8D13 los puntos, en decimal empaquetado
+C 0x8D16 en decimal
+C 0x8D17 los puntos, en decimal empaquetado
+C 0x8D1C en decimal
+L 0x8D20 suma_el_premio Ochenta veces diez, con ruido
+C 0x8D20 la mesa del sonido. No se lee
+C 0x8D27 voz C: tono, parte gruesa, y volumen
+L 0x8D2C otros_diez
+C 0x8D2E C, cuantos, en decimal
+C 0x8D34 los bits altos, abajo
+C 0x8D36 A, en DE
+C 0x8D3C voz C: tono, parte fina
+C 0x8D42 voz C: tono, parte gruesa, y volumen
+L 0x8D46 toca_la_musica Un byte por cuadro, hasta FEh
+C 0x8D46 la mesa del sonido. No se lee
+C 0x8D51 la musica que suena en la voz B
+C 0x8D55 lo que falta del cambio de nivel
+C 0x8D58 ¿cambiando de nivel?
+C 0x8D5C el nivel, de 1 a 9
+L 0x8D66 mas_agudo_segun_el_nivel
+C 0x8D66 A, en DE
+C 0x8D69 el fondo del tono de los ruidos
+C 0x8D6D voz B: tono, parte fina
+C 0x8D73 voz B: tono, parte gruesa, y volumen
+L 0x8D77 se_acabo
+C 0x8D77 nada
+C 0x8D7A la musica que suena en la voz B
+C 0x8D7D voz B: tono, parte gruesa, y volumen
+L 0x8D82 la_flecha_se_vuelve_tanque
+C 0x8D87 ruido de la flecha
+C 0x8D8A la musica que suena en la voz B
+L 0x8D8E con_sus_dibujos
+C 0x8D96 el sprite de antes
+L 0x8DA5 otro_de_sus_sprites
+C 0x8DA5 que bicho toca, o donde sale
+C 0x8DA8 su columna
+C 0x8DAC su dibujo
+C 0x8DB1 su color
+C 0x8DB5 la siguiente
+C 0x8DBB En la misma calle y a la misma altura
+L 0x8DBE la_bala_rebota
+C 0x8DC1 ruido del rebote
+C 0x8DC4 la musica que suena en la voz B
+C 0x8DCA el sprite de antes
+C 0x8DCD que bicho toca, o donde sale
+L 0x8DD0 otro_de_los_suyos
+C 0x8DD0 su columna
+C 0x8DD3 la siguiente
+C 0x8DD9 En la misma calle y a la misma altura
+L 0x8DDC al_otro_lado
+C 0x8DE4 desde la izquierda
+C 0x8DEC o desde la derecha
+L 0x8DEE por_ahi
+C 0x8DEE que bicho toca, o donde sale
+L 0x8DF2 cambia_de_postura Cada ocho cuadros, una de las dos
+C 0x8DF2 cuenta cuadros
+C 0x8DF5 ¿justo en una casilla?
+C 0x8DFB los sprites: los siete disparos, y tres por cada bicho
+C 0x8DFF por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+C 0x8E03 por cada calle: que hay en ella; F6h, nada
+C 0x8E06 cuenta cuadros
+L 0x8E0D primera_postura
+C 0x8E0D que hay en la calle
+C 0x8E13 este son dos sprites
+C 0x8E2B el que persigue a la nave
+C 0x8E31 la caja
+C 0x8E37 la explosion
+C 0x8E3D el tanque
+C 0x8E43 el que mira a un lado o al otro
+L 0x8E51 ponla
+C 0x8E51 el dibujo del segundo sprite
+C 0x8E55 este son dos sprites
+C 0x8E59 su dibujo
+L 0x8E5D tambien_la_caja
+C 0x8E61 su dibujo
+L 0x8E65 y_la_explosion
+C 0x8E69 su dibujo
+L 0x8E6D al_siguiente
+C 0x8E6D doce bytes: tres sprites
+C 0x8E70 la siguiente
+L 0x8E78 segunda_postura
+C 0x8E78 que hay en la calle
+C 0x8E96 el que persigue a la nave
+C 0x8E9C la caja
+C 0x8EA2 la explosion
+C 0x8EA8 el tanque
+L 0x8EBC ponla_2
+C 0x8EBC el dibujo del segundo sprite
+C 0x8EC3 su dibujo
+L 0x8EC7 tambien_la_caja_2
+C 0x8ECB su dibujo
+L 0x8ECF y_la_explosion_2
+C 0x8ED3 su dibujo
+L 0x8ED7 al_siguiente_2
+C 0x8ED7 doce bytes: tres sprites
+C 0x8EDA la siguiente
+L 0x8EE2 explota_la_nave Cinco tamanos, hacia fuera y hacia dentro
+C 0x8EE2 cuenta cuadros
+C 0x8EE5 ¿justo en una casilla?
+C 0x8EEC por que dibujo va la explosion
+C 0x8F07 explosion
+L 0x8F0A hacia_que_lado
+C 0x8F0A 0, mira a la derecha; FFh, a la izquierda
+C 0x8F0D ¿mira a la derecha?
+C 0x8F10 cuatro bytes: un sprite
+L 0x8F14 pinta_ese
+C 0x8F17 IX, cuales
+C 0x8F1A por que dibujo va la explosion
+C 0x8F1D FFh, la explosion se encoge
+C 0x8F20 ¿ya se encoge?
+C 0x8F23 por que dibujo va la explosion
+C 0x8F25 por que dibujo va la explosion
+C 0x8F28 FFh, la explosion se encoge
+C 0x8F2D lo que falta para otro paso del final
+L 0x8F31 crece
+L 0x8F38 otra_nave
+C 0x8F3C la voz B: tono, parte gruesa, y el volumen
+C 0x8F3F FFh, la nave ha explotado
+C 0x8F42 FFh, la explosion se encoge
+C 0x8F45 FFh, lleva demasiado rato quieto
+C 0x8F48 cuanto lleva sin moverse
+C 0x8F4B ha cogido un premio, y de que lado
+C 0x8F4E las naves que quedan
+C 0x8F51 las naves que quedan
+C 0x8F52 las naves que quedan
+C 0x8F53 no quedan
+C 0x8F56 FFh, se acabo la partida
+C 0x8F5A escribe en el propio programa: en un cartucho no hace nada, en una copia en RAM lo estropea
+C 0x8F5D nada
+C 0x8F60 cuenta cuadros
+L 0x8F66 ruido_de_la_explosion
+C 0x8F66 FFh, la explosion se encoge
+C 0x8F69 ¿ya se encoge?
+C 0x8F6A el tono de la explosion
+C 0x8F6F el tono de la explosion
+L 0x8F72 baja_el_tono
+C 0x8F72 el tono de la explosion
+L 0x8F73 apunta_el_tono
+C 0x8F73 el tono de la explosion
+C 0x8F74 A, en DE
+C 0x8F77 la mesa del sonido. No se lee
+C 0x8F7E voz B: tono, parte fina
+C 0x8F84 voz B: tono, parte gruesa, y volumen
+L 0x8F88 toca_el_ruido
+C 0x8F88 la mesa del sonido. No se lee
+C 0x8F93 el ruido que suena
+C 0x8F9A el periodo del ruido
+C 0x8F9D voz A: tono, parte gruesa, y volumen
+L 0x8FA2 se_acabo_el_ruido
+C 0x8FA2 nada
+C 0x8FA5 el ruido que suena
+C 0x8FA8 voz A: tono, parte gruesa, y volumen
+L 0x8FAD que_hay_en_la_calle_B
+L 0x8FAE que_hay_en_la_calle_E
+C 0x8FB0 por cada calle: que hay en ella; F6h, nada
+C 0x8FB4 por cada calle: que hay en ella; F6h, nada
+L 0x8FB6 hacia_donde_va_la_calle
+C 0x8FB6 por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+C 0x8FBA por cada calle: 0, hacia la izquierda; FFh, hacia la derecha
+L 0x8FBD velocidad_de_la_calle
+C 0x8FBD por cada calle: lo deprisa que va
+C 0x8FC1 por cada calle: lo deprisa que va
+L 0x8FC3 sprites_de_la_calle_B
+C 0x8FC3 doce bytes: tres sprites
+C 0x8FC6 los sprites: los siete disparos, y tres por cada bicho
+L 0x8FC9 otra_calle_5
+L 0x8FCD prepara_el_video SCREEN 2, con la pantalla apagada
+C 0x8FCD registro 0 del chip de video
+C 0x8FD3 registro 2 del chip de video
+C 0x8FDF registro 4 del chip de video
+C 0x8FEB registro 6 del chip de video
+C 0x8FF1 registro 7 del chip de video
+L 0x8FFD por_dieciseis A, en DE
+L 0x9004 otra_vez
+C 0x9004 por dos, cuatro veces
+L 0x900B azar_y_reloj Un registro que da vueltas, de dieciseis bits
+C 0x900B el azar
+L 0x9018 otro_caso
+L 0x901C mete_un_uno
+L 0x901F mete_un_cero
+L 0x9020 da_la_vuelta
+C 0x9024 el azar
+C 0x9027 cuenta cuadros
+C 0x902B cuenta cuadros
+C 0x902E cada 256 cuadros
+C 0x9032 80h, lleva mucho sin tocar nada: pantalla apagada
+C 0x9035 80h, lleva mucho sin tocar nada: pantalla apagada
+C 0x9039 80h, lleva mucho sin tocar nada: pantalla apagada
+L 0x903A lleva_mucho_quieto
+C 0x903A la columna de la nave; 15, en el centro
+C 0x903D ¿en el centro?
+C 0x9040 cuanto lleva sin moverse
+C 0x9043 cuanto lleva sin moverse
+C 0x9047 FFh, lleva demasiado rato quieto
+B 0xA0BB ===== EL TITULO =====
+L 0xA0BB prepara_el_video_del_titulo
+C 0xA0BB nada
+C 0xA0C5 registro 0 del chip de video
+C 0xA0D1 registro 2 del chip de video
+C 0xA0DD registro 4 del chip de video
+C 0xA0E9 registro 6 del chip de video
+C 0xA0EF registro 7 del chip de video
+L 0xA0F5 seis_caracteres_del_logotipo
+C 0xA0FE un renglon de la pantalla
+L 0xA109 espera_el_asterisco O a que pase un rato
+L 0xA10B otra_ronda
+L 0xA10E mira_una_tecla
+L 0xA118 es_el_asterisco
+C 0xA122 veinte rondas
+L 0xA125 inicio
+C 0xA125 el mapa, 72 por 78
+C 0xA130 1023 bytes
+L 0xA138 titulo
+C 0xA13B dibujos del titulo
+C 0xA147 colores del titulo
+C 0xA153 para montar letreros
+L 0xA159 las_cuatro_franjas
+C 0xA16D para montar letreros
+C 0xA179 caracteres del logotipo
+L 0xA181 otra_fila_del_logotipo
+C 0xA188 letreros del titulo
+C 0xA191 De ASCII a los caracteres del titulo
+C 0xA19D De ASCII a los caracteres del titulo
+C 0xA1A9 De ASCII a los caracteres del titulo
+C 0xA1B5 De ASCII a los caracteres del titulo
+C 0xA1C1 De ASCII a los caracteres del titulo
+C 0xA1CA O a que pase un rato
+L 0xA1D4 pinta_un_letrero De ASCII a los caracteres del titulo
+C 0xA1D7 el mapa, 72 por 78
+L 0xA1DA otra_letra
+C 0xA1DA un hueco se queda igual
+C 0xA1E3 las letras
+L 0xA1E7 una_cifra
+L 0xA1E9 siguiente_letra
+C 0xA1F0 el mapa, 72 por 78

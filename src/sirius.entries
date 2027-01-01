@@ -1,0 +1,3 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0xa125   # INIT
+0x8004   # la interrupcion: 81A3 la cuelga de FDA0
